@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunny Netflix - Now Playing</title>
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <span class="brand__mark">N</span>
+          <span class="brand__name">Sunnyflix</span>
+        </div>
+        <div class="topbar__right">
+          <div class="pill">Now Playing</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero" id="hero" aria-label="Featured movie">
+        <div class="hero__backdrop" id="heroBackdrop" aria-hidden="true"></div>
+        <div class="hero__overlay" aria-hidden="true"></div>
+        <div class="hero__content">
+          <p class="hero__kicker">Featured</p>
+          <h1 class="hero__title" id="heroTitle">현재 상영작</h1>
+          <p class="hero__meta" id="heroMeta"></p>
+          <p class="hero__subtitle" id="heroOverview">
+            TMDB now_playing 기준 포스터, 제목, 개봉일, 소개글을 표시합니다.
+          </p>
+          <div class="hero__ctaRow">
+            <button class="btn btn--primary" id="heroOpen">상세 보기</button>
+            <button class="btn btn--ghost" id="heroScroll">목록 보기</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="controls" aria-label="Search and filters">
+          <label class="control">
+            <span class="control__label">검색</span>
+            <input id="searchInput" class="control__input" type="search" placeholder="영화 제목 검색..." />
+          </label>
+          <label class="control">
+            <span class="control__label">장르</span>
+            <select id="genreSelect" class="control__select">
+              <option value="all" selected>전체</option>
+            </select>
+          </label>
+          <label class="control">
+            <span class="control__label">정렬</span>
+            <select id="sortSelect" class="control__select">
+              <option value="popularity" selected>인기순</option>
+              <option value="rating">평점순</option>
+              <option value="release">개봉일순</option>
+            </select>
+          </label>
+        </div>
+        <div id="status" class="status" aria-live="polite"></div>
+        <div id="grid" class="grid" aria-label="Now playing movies"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span>Data by TMDB</span>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal__close" id="modalClose" aria-label="닫기">×</button>
+        <div class="modal__header">
+          <div class="modal__poster" id="modalPoster"></div>
+          <div class="modal__headMeta">
+            <h2 class="modal__title" id="modalTitle"></h2>
+            <p class="modal__sub" id="modalSub"></p>
+            <div class="badgeRow" id="modalBadges"></div>
+          </div>
+        </div>
+        <div class="modal__body">
+          <p class="modal__overview" id="modalOverview"></p>
+          <div class="modal__facts" id="modalFacts"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
